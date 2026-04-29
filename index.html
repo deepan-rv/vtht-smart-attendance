@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#0b1120"/>
+<meta name="description" content="Vel High Tech Smart Attendance System using QR Code"/>
+<title>VH Smart Attendance | Vel High Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ══════════════════════════════════════════
+   ROOT VARIABLES
+══════════════════════════════════════════ */
+:root{
+  --bg0:#060d1a;
+  --bg1:#0b1628;
+  --bg2:#111e36;
+  --bg3:#162444;
+  --card:#0f1d32;
+  --card2:#152238;
+  --accent:#00e5b0;
+  --accent-dim:rgba(0,229,176,0.15);
+  --blue:#2979ff;
+  --blue-dim:rgba(41,121,255,0.15);
+  --amber:#ffb300;
+  --amber-dim:rgba(255,179,0,0.15);
+  --red:#ff4757;
+  --red-dim:rgba(255,71,87,0.15);
+  --border:rgba(255,255,255,0.07);
+  --border-accent:rgba(0,229,176,0.25);
+  --text:#dff0f8;
+  --text2:#7a9ab8;
+  --text3:#3a5270;
+  --font:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:10px;--r2:16px;--r3:24px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:var(--font);background:var(--bg0);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:4px;}
+button{font-family:var(--font);}
+input,select{font-family:var(--font);}
+
+/* ══════════════════════════════════════════
+   LOGIN PAGE
+══════════════════════════════════════════ */
+#pg-login{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 90% 70% at 15% 20%, rgba(41,121,255,0.13) 0%,transparent 60%),
+             radial-gradient(ellipse 70% 80% at 85% 80%, rgba(0,229,176,0.10) 0%,transparent 60%),
+             var(--bg0);
+}
+.lg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,229,176,0.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(0,229,176,0.035) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.lg-orb1{position:absolute;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(41,121,255,0.18),transparent 70%);
+  top:-160px;left:-160px;pointer-events:none;}
+.lg-orb2{position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,176,0.14),transparent 70%);
+  bottom:-120px;right:-120px;pointer-events:none;}
+
+.lg-wrap{
+  position:relative;z-index:5;width:100%;max-width:460px;padding:20px;
+}
+.lg-card{
+  background:rgba(11,22,40,0.92);backdrop-filter:blur(24px);
+  border:1px solid rgba(0,229,176,0.18);border-radius:var(--r3);
+  padding:50px 44px 40px;box-shadow:0 40px 100px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.04);
+  animation:fadeUp 0.5s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+.lg-logo{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.lg-icon{
+  width:52px;height:52px;border-radius:15px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(41,121,255,0.35);
+}
+.lg-icon svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.lg-app-name{line-height:1.25;}
+.lg-app-name strong{font-size:18px;font-weight:800;color:var(--text);display:block;}
+.lg-app-name em{font-style:normal;font-size:12px;color:var(--accent);font-weight:600;letter-spacing:0.6px;text-transform:uppercase;}
+.lg-college{font-size:12px;color:var(--text3);margin-bottom:36px;padding-left:66px;}
+
+.lg-heading{font-size:28px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.lg-sub{font-size:13.5px;color:var(--text2);margin-bottom:30px;}
+
+.form-grp{margin-bottom:18px;}
+.form-lbl{font-size:11.5px;font-weight:700;color:var(--text2);letter-spacing:0.7px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.form-inp{
+  width:100%;padding:13px 16px;border-radius:var(--r);
+  background:rgba(255,255,255,0.04);border:1.5px solid var(--border);
+  color:var(--text);font-size:14px;outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.form-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,176,0.1);}
+.form-inp::placeholder{color:var(--text3);}
+.form-inp.err{border-color:var(--red)!important;}
+
+.hint-box{
+  background:rgba(0,229,176,0.06);border:1px solid rgba(0,229,176,0.18);
+  border-radius:var(--r);padding:13px 16px;margin-bottom:22px;
+  font-size:12.5px;color:var(--text2);line-height:1.75;
+}
+.hint-box b{color:var(--accent);}
+.hint-box code{font-family:var(--mono);font-size:11.5px;background:rgba(0,229,176,0.12);
+  padding:1px 6px;border-radius:4px;color:var(--accent);}
+
+.btn-primary{
+  width:100%;padding:14px;border-radius:var(--r);border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue),var(--accent));
+  color:#000;font-size:15px;font-weight:800;letter-spacing:0.3px;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(41,121,255,0.4);}
+.btn-primary:active{transform:none;}
+.btn-primary:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+.err-msg{
+  background:var(--red-dim);border:1px solid rgba(255,71,87,0.3);
+  border-radius:8px;padding:11px 14px;font-size:13px;color:var(--red);
+  margin-bottom:16px;display:none;text-align:center;
+}
+.lg-footer{
+  margin-top:28px;text-align:center;font-size:12px;color:var(--text3);
+  border-top:1px solid var(--border);padding-top:20px;
+}
+
+/* ══════════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════════ */
+#pg-app{display:none;height:100vh;flex-direction:column;}
+
+/* ── NAV ── */
+.topbar{
+  height:62px;background:rgba(11,22,40,0.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 18px;gap:12px;
+  position:sticky;top:0;z-index:200;flex-shrink:0;
+}
+.tb-logo{display:flex;align-items:center;gap:9px;flex-shrink:0;text-decoration:none;}
+.tb-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--blue),var(--accent));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.tb-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tb-name{font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;line-height:1.1;}
+.tb-name small{display:block;font-size:10px;font-weight:500;color:var(--accent);letter-spacing:0.4px;}
+
+.tb-tabs{display:flex;gap:2px;flex:1;justify-content:center;overflow-x:auto;padding:4px 0;}
+.tb-tabs::-webkit-scrollbar{display:none;}
+.tb-tab{
+  padding:7px 14px;border-radius:8px;border:none;cursor:pointer;
+  font-size:12.5px;font-weight:600;background:transparent;color:var(--text2);
+  transition:all 0.18s;white-space:nowrap;display:flex;align-items:center;gap:5px;
+}
+.tb-tab:hover{background:var(--bg3);color:var(--text);}
+.tb-tab.on{background:var(--accent);color:#000;}
+.tb-tab .ti{font-size:14px;}
+
+.tb-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.user-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:4px 12px 4px 5px;cursor:default;
+}
+.u-av{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:#000;flex-shrink:0;
+}
+.u-nm{font-size:12px;font-weight:600;color:var(--text);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btn-logout{
+  background:transparent;border:1px solid var(--border);color:var(--text2);
+  border-radius:7px;padding:6px 11px;font-size:12px;cursor:pointer;transition:all 0.18s;
+}
+.btn-logout:hover{border-color:var(--red);color:var(--red);}
+#clock-disp{font-size:11px;color:var(--text3);font-family:var(--mono);}
+
+/* ── PAGES ── */
+.pg{display:none;flex:1;overflow-y:auto;padding:24px;}
+.pg.on{display:block;}
+.pg-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:20px;}
+.pg-title span{color:var(--accent);}
+
+/* ── GRID LAYOUTS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}.g3{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.g4,.g3{grid-template-columns:1fr;}}
+
+/* ── CARD ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);padding:22px;
+}
+.card-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.card-icon{
+  width:34px;height:34px;border-radius:9px;display:flex;
+  align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.ci-green{background:rgba(0,229,176,0.15);} .ci-blue{background:var(--blue-dim);}
+.ci-amber{background:var(--amber-dim);} .ci-red{background:var(--red-dim);}
+.ci-purple{background:rgba(147,51,234,0.15);}
+.card-title{font-size:14.5px;font-weight:700;color:var(--text);}
+
+/* ── STAT CARDS ── */
+.stat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r2);
+  padding:20px 22px;position:relative;overflow:hidden;
+}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat.s-green::before{background:var(--accent);}
+.stat.s-blue::before{background:var(--blue);}
+.stat.s-amber::before{background:var(--amber);}
+.stat.s-red::before{background:var(--red);}
+.stat-lbl{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;}
+.stat-num{font-size:38px;font-weight:900;line-height:1;margin:8px 0 4px;color:var(--text);}
+.stat-sub{font-size:12px;color:var(--text3);}
+.stat-glow{
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  font-size:38px;opacity:0.07;
+}
+
+/* ── FORMS ── */
+.fgrp{margin-bottom:15px;}
+.flbl{font-size:11.5px;font-weight:700;color:var(--text2);letter-spacing:0.5px;text-transform:uppercase;display:block;margin-bottom:7px;}
+.finp{
+  width:100%;padding:11px 14px;border-radius:var(--r);
+  background:rgba(255,255,255,0.04);border:1.5px solid var(--border);
+  color:var(--text);font-size:13.5px;outline:none;transition:border 0.2s,box-shadow 0.2s;
+}
+.finp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
+.finp::placeholder{color:var(--text3);}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:10px 18px;border-radius:var(--r);border:none;cursor:pointer;
+  font-size:13.5px;font-weight:700;transition:all 0.18s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-acc{background:var(--accent);color:#000;}
+.btn-acc:hover{background:#00c89e;transform:translateY(-1px);}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-blue:hover{background:#1565ff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-red:hover{background:#e0394a;}
+.btn-ghost{background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.btn-ghost:hover{color:var(--text);border-color:var(--accent);}
+.btn-sm{padding:7px 13px;font-size:12px;}
+.btn-full{width:100%;justify-content:center;padding:13px;}
+
+/* ── QR DISPLAY ── */
+.qr-box{
+  min-height:230px;border-radius:var(--r);border:2px dashed var(--border);
+  background:var(--bg2);display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;margin-bottom:14px;
+}
+.qr-placeholder{text-align:center;color:var(--text3);font-size:13px;padding:20px;}
+.qr-placeholder svg{opacity:0.3;margin-bottom:10px;}
+
+/* ── SCANNER ── */
+.scanner-wrap{
+  border-radius:var(--r2);overflow:hidden;background:#000;
+  position:relative;min-height:260px;
+}
+#reader{width:100%;}
+#reader video{border-radius:var(--r2)!important;}
+
+/* Override html5-qrcode default styles */
+#reader__dashboard_section_csr button{
+  background:var(--accent)!important;color:#000!important;
+  border-radius:8px!important;border:none!important;
+  font-family:var(--font)!important;font-weight:700!important;
+  padding:10px 20px!important;cursor:pointer!important;margin:4px!important;
+}
+#reader__dashboard_section_swaplink{color:var(--accent)!important;}
+#reader__status_span{color:var(--text2)!important;font-family:var(--font)!important;}
+#reader__header_message{color:var(--text)!important;font-family:var(--font)!important;}
+#reader__filescan_input{color:var(--text)!important;}
+
+.scan-feedback{
+  border-radius:var(--r);padding:12px 16px;font-size:13.5px;font-weight:600;
+  margin-top:12px;display:none;text-align:center;
+}
+.sf-ok{background:rgba(0,229,176,0.12);border:1px solid rgba(0,229,176,0.3);color:var(--accent);}
+.sf-err{background:var(--red-dim);border:1px solid rgba(255,71,87,0.3);color:var(--red);}
+.sf-warn{background:var(--amber-dim);border:1px solid rgba(255,179,0,0.3);color:var(--amber);}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead tr{background:var(--bg3);}
+th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--text2);
+   text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;}
+td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* ── BADGES ── */
+.bdg{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.bdg-green{background:rgba(0,229,176,0.15);color:var(--accent);}
+.bdg-red{background:var(--red-dim);color:var(--red);}
+.bdg-amber{background:var(--amber-dim);color:var(--amber);}
+.bdg-blue{background:var(--blue-dim);color:var(--blue);}
+
+/* ── AVATAR ── */
+.av{
+  width:30px;height:30px;border-radius:50%;display:inline-flex;
+  align-items:center;justify-content:center;font-size:11px;
+  font-weight:800;color:#000;vertical-align:middle;margin-right:8px;flex-shrink:0;
+}
+
+/* ── PROGRESS ── */
+.prog-wrap{background:var(--bg3);border-radius:6px;height:7px;overflow:hidden;margin:5px 0;}
+.prog-bar{height:100%;border-radius:6px;transition:width 0.6s ease;}
+
+/* ── SESSION ITEM ── */
+.sess-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.sess-item:last-child{border-bottom:none;}
+.sess-dot{width:8px;height:8px;border-radius:50%;margin-right:10px;flex-shrink:0;}
+
+/* ── STUDENT CARDS ── */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:6px;}
+.st-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:13px;display:flex;align-items:center;gap:10px;transition:border 0.18s;
+}
+.st-card:hover{border-color:var(--border-accent);}
+.st-info{flex:1;min-width:0;}
+.st-name{font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.st-meta{font-size:11.5px;color:var(--text3);}
+
+/* ── CHART BARS ── */
+.ch-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.ch-lbl{font-size:12px;color:var(--text2);width:72px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ch-out{flex:1;background:var(--bg3);border-radius:5px;height:13px;overflow:hidden;}
+.ch-in{height:100%;border-radius:5px;transition:width 0.7s ease;}
+.ch-val{font-size:12px;font-weight:700;color:var(--text2);width:36px;text-align:right;flex-shrink:0;}
+
+/* ── TOKEN ── */
+.token-box{
+  background:var(--bg3);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;
+}
+.token-lbl{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;}
+.token-val{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);word-break:break-all;}
+
+/* ── TIMER ── */
+.timer-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;
+}
+.timer-chip.live{background:var(--red-dim);color:var(--red);}
+.timer-chip.ended{background:rgba(0,229,176,0.1);color:var(--text3);}
+.blink{animation:blink 1.2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  background:var(--card);color:var(--text);
+  padding:14px 20px;border-radius:var(--r);font-size:13.5px;font-weight:600;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5);display:none;max-width:320px;
+  border-left:4px solid var(--accent);
+  animation:toastIn 0.3s ease;
+}
+.toast-err{border-left-color:var(--red)!important;}
+@keyframes toastIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:32px;color:var(--text3);font-size:13px;}
+.empty svg{opacity:0.25;margin-bottom:10px;}
+
+/* ── PULSE DOT (live) ── */
+.live-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--red);margin-right:5px;
+  box-shadow:0 0 0 0 rgba(255,71,87,0.5);
+  animation:livepulse 1.5s infinite;
+}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(255,71,87,0.5)}70%{box-shadow:0 0 0 7px rgba(255,71,87,0)}100%{box-shadow:0 0 0 0 rgba(255,71,87,0)}}
+
+/* ── RESPONSIVE NAV ── */
+@media(max-width:768px){
+  .topbar{padding:0 12px;gap:8px;}
+  .tb-name small{display:none;}
+  .u-nm{display:none;}
+  #clock-disp{display:none;}
+  .tb-tab .ti{margin:0;}
+  .tb-tab{padding:7px 10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════════ -->
+<div id="pg-login">
+  <div class="lg-grid"></div>
+  <div class="lg-orb1"></div>
+  <div class="lg-orb2"></div>
+
+  <div class="lg-wrap">
+    <div class="lg-card">
+
+      <div class="lg-logo">
+        <div class="lg-icon">
+          <svg viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="2"/><rect x="15" y="3" width="10" height="10" rx="2"/><rect x="3" y="15" width="10" height="10" rx="2"/><rect x="17" y="17" width="3" height="3"/><rect x="22" y="17" width="3" height="3"/><rect x="17" y="22" width="3" height="3"/><rect x="22" y="22" width="3" height="3"/></svg>
+        </div>
+        <div class="lg-app-name">
+          <strong>Vel High Tech Smart Attendance</strong>
+          <em>QR-Based Attendance Management</em>
+        </div>
+      </div>
+      <div class="lg-college">Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College</div>
+
+      <div class="lg-heading">Welcome back</div>
+      <div class="lg-sub">Sign in with your college credentials</div>
+
+      <div class="hint-box">
+        📧 Email: <code>vhXXXXX@velhightech.com</code><br/>
+        🔑 Password: <code>24VHXXXXX</code><br/>
+        <b>Example:</b> Email <code>vh12345@velhightech.com</code> → Password <code>24VH12345</code>
+      </div>
+
+      <div class="err-msg" id="login-err">Invalid credentials. Please check your email and password.</div>
+
+      <div class="form-grp">
+        <label class="form-lbl" for="inp-email">College Email</label>
+        <input class="form-inp" type="email" id="inp-email" placeholder="vh12345@velhightech.com" autocomplete="email"/>
+      </div>
+      <div class="form-grp">
+        <label class="form-lbl" for="inp-pass">Password</label>
+        <input class="form-inp" type="password" id="inp-pass" placeholder="24VH12345" autocomplete="current-password"/>
+      </div>
+
+      <button class="btn-primary" id="btn-login" onclick="doLogin()">Sign In →</button>
+
+      <div class="lg-footer">
+        &copy; 2025 Vel High Tech Smart Attendance &nbsp;|&nbsp; Full Stack Mini Project<br/>
+        <span style="color:var(--text3);margin-top:4px;display:block;">For credential issues, contact your HOD</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN APP
+══════════════════════════════════════════ -->
+<div id="pg-app" style="display:none;height:100vh;flex-direction:column;">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-logo">
+      <div class="tb-icon">
+        <svg viewBox="0 0 28 28"><rect x="3" y="3" width="10" height="10" rx="2"/><rect x="15" y="3" width="10" height="10" rx="2"/><rect x="3" y="15" width="10" height="10" rx="2"/><rect x="17" y="17" width="3" height="3"/><rect x="22" y="17" width="3" height="3"/><rect x="17" y="22" width="3" height="3"/><rect x="22" y="22" width="3" height="3"/></svg>
+      </div>
+      <div class="tb-name">VH Smart Attendance<small>Vel High Tech</small></div>
+    </div>
+
+    <div class="tb-tabs">
+      <button class="tb-tab on" onclick="showPage('dashboard',this)"><span class="ti">📊</span> Dashboard</button>
+      <button class="tb-tab" onclick="showPage('generate',this)"><span class="ti">🔳</span> Generate QR</button>
+      <button class="tb-tab" onclick="showPage('scan',this)"><span class="ti">📷</span> Scan QR</button>
+      <button class="tb-tab" onclick="showPage('records',this)"><span class="ti">📋</span> Records</button>
+      <button class="tb-tab" onclick="showPage('students',this)"><span class="ti">👥</span> Students</button>
+    </div>
+
+    <div class="tb-right">
+      <span id="clock-disp"></span>
+      <div class="user-chip">
+        <div class="u-av" id="u-av">?</div>
+        <div class="u-nm" id="u-nm">User</div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="pg on" id="pg-dashboard" style="flex:1;overflow-y:auto;padding:24px;">
+    <div class="pg-title">Attendance <span>Overview</span></div>
+    <div class="g4" style="margin-bottom:20px;">
+      <div class="stat s-blue"><div class="stat-glow">👥</div><div class="stat-lbl">Total Students</div><div class="stat-num" id="s-total">0</div><div class="stat-sub">Registered</div></div>
+      <div class="stat s-green"><div class="stat-glow">✅</div><div class="stat-lbl">Present Today</div><div class="stat-num" id="s-present">0</div><div class="stat-sub">Marked via QR</div></div>
+      <div class="stat s-amber"><div class="stat-glow">❌</div><div class="stat-lbl">Absent Today</div><div class="stat-num" id="s-absent">0</div><div class="stat-sub">Not scanned</div></div>
+      <div class="stat s-red"><div class="stat-glow">📈</div><div class="stat-lbl">Attendance %</div><div class="stat-num" id="s-pct">0%</div><div class="stat-sub">Today</div></div>
+    </div>
+    <div class="g2" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-blue">📊</div><div class="card-title">Subject-wise Attendance</div></div>
+        <div id="subj-chart"><div class="empty">No session data yet.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-green">⚡</div><div class="card-title">Active Sessions <span class="live-dot" style="margin-left:6px"></span></div></div>
+        <div id="sess-list"><div class="empty">No sessions. Generate a QR to start.</div></div>
+        <button class="btn btn-blue btn-full" style="margin-top:14px" onclick="showPage('generate',document.querySelectorAll('.tb-tab')[1])">+ New Session</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-icon ci-green">🕐</div><div class="card-title">Recent Activity</div></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Roll No</th><th>Subject</th><th>Time</th><th>Status</th></tr></thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── GENERATE QR ── -->
+  <div class="pg" id="pg-generate" style="flex:1;overflow-y:auto;padding:24px;">
+    <div class="pg-title">Generate <span>QR Code</span></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-blue">⚙️</div><div class="card-title">Session Setup</div></div>
+        <div class="fgrp"><label class="flbl">Subject Name</label><input class="finp" id="g-subj" placeholder="e.g. Full Stack Development" value="Full Stack Development"/></div>
+        <div class="fgrp"><label class="flbl">Faculty Name</label><input class="finp" id="g-faculty" placeholder="e.g. Dr. Kumar" value="Dr. Kumar"/></div>
+        <div class="fgrp"><label class="flbl">Class / Section</label><input class="finp" id="g-class" placeholder="e.g. CS-B 3rd Year" value="IT-A 3rd Year"/></div>
+        <div class="fgrp"><label class="flbl">Date</label><input class="finp" type="date" id="g-date"/></div>
+        <div class="fgrp"><label class="flbl">QR Valid For</label>
+          <select class="finp" id="g-valid">
+            <option value="5">5 minutes</option>
+            <option value="10" selected>10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </div>
+        <button class="btn btn-acc btn-full" onclick="genQR()">▶ Generate QR Code</button>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;align-items:center;">
+        <div class="card-head" style="width:100%"><div class="card-icon ci-green">📱</div><div class="card-title">QR Preview</div></div>
+        <div class="qr-box" style="width:100%" id="qr-box">
+          <div class="qr-placeholder">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><rect x="4" y="4" width="20" height="20" rx="3" stroke="#fff" stroke-width="2"/><rect x="32" y="4" width="20" height="20" rx="3" stroke="#fff" stroke-width="2"/><rect x="4" y="32" width="20" height="20" rx="3" stroke="#fff" stroke-width="2"/><rect x="9" y="9" width="10" height="10" rx="1" fill="#fff"/><rect x="37" y="9" width="10" height="10" rx="1" fill="#fff"/><rect x="9" y="37" width="10" height="10" rx="1" fill="#fff"/><rect x="32" y="34" width="5" height="5" fill="#fff"/><rect x="39" y="34" width="5" height="5" fill="#fff"/><rect x="46" y="34" width="5" height="5" fill="#fff"/><rect x="32" y="41" width="5" height="5" fill="#fff"/><rect x="46" y="41" width="5" height="5" fill="#fff"/><rect x="32" y="48" width="5" height="5" fill="#fff"/><rect x="39" y="48" width="5" height="5" fill="#fff"/><rect x="46" y="48" width="5" height="5" fill="#fff"/></svg>
+            <p>Configure session & click Generate</p>
+          </div>
+        </div>
+        <div id="qr-meta" style="display:none;width:100%">
+          <div class="token-box"><div class="token-lbl">Session Token</div><div class="token-val" id="tok-val"></div></div>
+          <div style="text-align:center;margin-bottom:12px" id="qr-timer"></div>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-blue btn-full" onclick="dlQR()">⬇ Download QR</button>
+            <button class="btn btn-ghost btn-full" onclick="printQR()">🖨 Print</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCAN QR ── -->
+  <div class="pg" id="pg-scan" style="flex:1;overflow-y:auto;padding:24px;">
+    <div class="pg-title">Scan <span>QR Code</span></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-blue">📷</div><div class="card-title">Camera Scanner</div></div>
+        <div class="scanner-wrap">
+          <div id="reader"></div>
+        </div>
+        <div id="scan-fb" class="scan-feedback"></div>
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <button class="btn btn-acc btn-full" id="btn-start" onclick="startScan()">▶ Start Camera</button>
+          <button class="btn btn-ghost btn-full" id="btn-stop" onclick="stopScan()" disabled>■ Stop</button>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:var(--text3);text-align:center;">
+          💡 Allow camera permission when prompted by the browser
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-purple">✏️</div><div class="card-title">Manual Mark</div></div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Use this if camera is unavailable or for making corrections.</p>
+        <div class="fgrp"><label class="flbl">Select Student</label><select class="finp" id="man-st"></select></div>
+        <div class="fgrp"><label class="flbl">Active Session</label><select class="finp" id="man-sess"><option value="">-- No active sessions --</option></select></div>
+        <button class="btn btn-blue btn-full" onclick="manualMark()">✓ Mark Present</button>
+        <div id="man-fb" style="margin-top:12px"></div>
+
+        <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border);">
+          <div class="card-head" style="border:none;padding:0;margin-bottom:12px;"><div class="card-icon ci-amber" style="width:28px;height:28px;font-size:13px">📁</div><div class="card-title" style="font-size:13px">Scan from Image</div></div>
+          <p style="font-size:12.5px;color:var(--text2);margin-bottom:10px;">Upload a QR code image from your device</p>
+          <div id="reader-file" style="display:none"></div>
+          <button class="btn btn-ghost btn-full btn-sm" onclick="startFileScan()">📷 Upload QR Image</button>
+          <div id="file-fb" class="scan-feedback" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RECORDS ── -->
+  <div class="pg" id="pg-records" style="flex:1;overflow-y:auto;padding:24px;">
+    <div class="pg-title">Attendance <span>Records</span></div>
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+        <div class="fgrp" style="flex:1;min-width:160px;margin-bottom:0;">
+          <label class="flbl">Subject</label>
+          <select class="finp" id="flt-subj" onchange="renderRecords()"><option value="all">All Subjects</option></select>
+        </div>
+        <div class="fgrp" style="flex:1;min-width:160px;margin-bottom:0;">
+          <label class="flbl">Date</label>
+          <input class="finp" type="date" id="flt-date" onchange="renderRecords()"/>
+        </div>
+        <div style="display:flex;gap:8px;padding-bottom:1px;">
+          <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ CSV</button>
+          <button class="btn btn-red btn-sm" onclick="clearRecords()">🗑 Clear</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div id="rec-count" style="font-size:12px;color:var(--text3);margin-bottom:12px;"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Roll No</th><th>Subject</th><th>Faculty</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+          <tbody id="rec-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STUDENTS ── -->
+  <div class="pg" id="pg-students" style="flex:1;overflow-y:auto;padding:24px;">
+    <div class="pg-title">Student <span>Management</span></div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-blue">➕</div><div class="card-title">Add Student</div></div>
+        <div class="fgrp"><label class="flbl">Full Name</label><input class="finp" id="st-nm" placeholder="e.g. Deepan Raj"/></div>
+        <div class="fgrp"><label class="flbl">Roll Number</label><input class="finp" id="st-roll" placeholder="e.g. 22IT001"/></div>
+        <div class="fgrp"><label class="flbl">Email</label><input class="finp" type="email" id="st-email" placeholder="e.g. 22it001@velhightech.com"/></div>
+        <div class="fgrp"><label class="flbl">Department</label>
+          <select class="finp" id="st-dept">
+            <option>Computer Science</option>
+            <option>Information Technology</option>
+            <option>Electronics & Communication</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+            <option>Artificial Intelligence</option>
+          </select>
+        </div>
+        <div class="fgrp"><label class="flbl">Year</label>
+          <select class="finp" id="st-yr">
+            <option>I Year</option><option>II Year</option><option value="III Year" selected>III Year</option><option>IV Year</option>
+          </select>
+        </div>
+        <button class="btn btn-acc btn-full" onclick="addStudent()">+ Add Student</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-icon ci-green">👥</div><div class="card-title">Registered Students (<span id="st-cnt">0</span>)</div></div>
+        <div style="margin-bottom:10px;"><input class="finp" type="search" placeholder="Search student..." id="st-search" oninput="renderStudents()" style="padding:8px 12px;font-size:13px;"/></div>
+        <div id="st-list" class="st-grid"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pg-app -->
+
+<div id="toast"></div>
+
+<!-- QR CODE GENERATOR LIB -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- HTML5 QR SCANNER LIB -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA & STORAGE
+═══════════════════════════════════════════ */
+let DB = {
+  students  : JSON.parse(localStorage.getItem('vh_students')  || '[]'),
+  sessions  : JSON.parse(localStorage.getItem('vh_sessions')  || '[]'),
+  attendance: JSON.parse(localStorage.getItem('vh_attendance')|| '[]'),
+};
+let currentUser = null;
+let qrScanner = null;
+let qrFileScanner = null;
+let sessionTimerInt = null;
+let clockInt = null;
+let activeSession = null;
+let qrGenInstance = null;
+
+const save = () => {
+  localStorage.setItem('vh_students',   JSON.stringify(DB.students));
+  localStorage.setItem('vh_sessions',   JSON.stringify(DB.sessions));
+  localStorage.setItem('vh_attendance', JSON.stringify(DB.attendance));
+};
+
+/* ── Seed demo students if empty ── */
+if (DB.students.length === 0) {
+  DB.students = [
+    {id:'S001',name:'Deepan Raj D',roll:'22IT001',email:'22it001@velhightech.com',dept:'Information Technology',yr:'III Year'},
+    {id:'S002',name:'Priya Sharma',roll:'22IT002',email:'22it002@velhightech.com',dept:'Information Technology',yr:'III Year'},
+    {id:'S003',name:'Arjun Kumar S',roll:'22IT003',email:'22it003@velhightech.com',dept:'Information Technology',yr:'III Year'},
+    {id:'S004',name:'Nisha Patel R',roll:'22IT004',email:'22it004@velhightech.com',dept:'Information Technology',yr:'III Year'},
+    {id:'S005',name:'Karthik Murugan',roll:'22IT005',email:'22it005@velhightech.com',dept:'Information Technology',yr:'III Year'},
+    {id:'S006',name:'Sathya Devi',roll:'22IT006',email:'22it006@velhightech.com',dept:'Information Technology',yr:'III Year'},
+  ];
+  save();
+}
+
+/* ═══════════════════════════════════════════
+   AUTH — Login logic
+   Email  : vhXXXXX@velhightech.com
+   Pass   : 24VHXXXXX  (same numbers as email)
+═══════════════════════════════════════════ */
+function validateCredentials(email, pass) {
+  const emailRx = /^vh(\d+)@velhightech\.com$/i;
+  const passRx  = /^24VH(\d+)$/i;
+  const em = email.trim().toLowerCase();
+  const pw = pass.trim();
+
+  const em_match = em.match(emailRx);
+  if (!em_match) return false;
+
+  const nums = em_match[1]; // digits from email
+  const pw_expected = ('24VH' + nums).toLowerCase();
+  return pw.toLowerCase() === pw_expected;
+}
+
+function doLogin() {
+  const email = document.getElementById('inp-email').value.trim();
+  const pass  = document.getElementById('inp-pass').value.trim();
+  const errEl = document.getElementById('login-err');
+  const btn   = document.getElementById('btn-login');
+
+  errEl.style.display = 'none';
+  if (!email || !pass) { errEl.textContent='Please enter email and password.'; errEl.style.display='block'; return; }
+
+  btn.disabled = true; btn.textContent = 'Signing in...';
+
+  setTimeout(() => {
+    if (validateCredentials(email, pass)) {
+      currentUser = email;
+      const nums = email.match(/^vh(\d+)@/i)[1];
+      document.getElementById('u-av').textContent = 'VH';
+      document.getElementById('u-nm').textContent = 'vh' + nums;
+      document.getElementById('pg-login').style.display = 'none';
+      document.getElementById('pg-app').style.display   = 'flex';
+      document.getElementById('g-date').value = today();
+      startClock();
+      renderDashboard();
+      renderStudents();
+      renderRecords();
+      updateManual();
+    } else {
+      errEl.textContent = 'Invalid credentials. Check email & password format.';
+      errEl.style.display = 'block';
+    }
+    btn.disabled = false; btn.textContent = 'Sign In →';
+  }, 600);
+}
+
+/* Allow Enter key on login */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('pg-login').style.display !== 'none') doLogin();
+});
+
+function doLogout() {
+  if (!confirm('Sign out of VH Smart Attendance?')) return;
+  currentUser = null;
+  stopScan();
+  clearInterval(clockInt);
+  document.getElementById('pg-login').style.display = 'flex';
+  document.getElementById('pg-app').style.display = 'none';
+  document.getElementById('inp-email').value = '';
+  document.getElementById('inp-pass').value = '';
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function showPage(id, btn) {
+  document.querySelectorAll('.pg').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tb-tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('pg-' + id).classList.add('on');
+  if (btn) btn.classList.add('on');
+  if (id === 'dashboard') renderDashboard();
+  if (id === 'records')   { renderRecords(); populateRecordFilter(); }
+  if (id === 'students')  renderStudents();
+  if (id === 'scan')      { updateManual(); stopScan(); }
+  if (id === 'generate')  document.getElementById('g-date').value = today();
+}
+
+/* ═══════════════════════════════════════════
+   CLOCK
+═══════════════════════════════════════════ */
+function startClock() {
+  const el = document.getElementById('clock-disp');
+  clockInt = setInterval(() => { el.textContent = new Date().toLocaleTimeString(); }, 1000);
+  el.textContent = new Date().toLocaleTimeString();
+}
+
+/* ═══════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════ */
+const today = () => new Date().toISOString().slice(0,10);
+const COLORS = ['#2979ff','#00e5b0','#ffb300','#ff4757','#9c27b0','#00bcd4','#ff7043','#4caf50'];
+const avColor = n => COLORS[n.charCodeAt(0) % COLORS.length];
+const initials = n => n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+
+function toast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = type === 'err' ? 'toast-err' : '';
+  t.style.display = 'block';
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.style.display='none', 3500);
+}
+
+/* ═══════════════════════════════════════════
+   GENERATE QR
+═══════════════════════════════════════════ */
+function genQR() {
+  const subj   = document.getElementById('g-subj').value.trim();
+  const fac    = document.getElementById('g-faculty').value.trim();
+  const cls    = document.getElementById('g-class').value.trim();
+  const date   = document.getElementById('g-date').value || today();
+  const mins   = parseInt(document.getElementById('g-valid').value);
+  if (!subj) return toast('Enter a subject name.', 'err');
+
+  const token   = 'VHQR-' + Date.now() + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+  const expiry  = Date.now() + mins * 60000;
+  const session = { token, subj, fac, cls, date, expiry, created: Date.now() };
+
+  DB.sessions.push(session);
+  save();
+  activeSession = session;
+
+  /* Build QR payload */
+  const payload = JSON.stringify({ token, subj, date, school:'VelHighTech' });
+
+  /* Render */
+  const box = document.getElementById('qr-box');
+  box.innerHTML = '<div id="qr-inner" style="padding:18px;background:#fff;border-radius:14px;display:inline-block;"></div>';
+
+  try {
+    qrGenInstance = new QRCode(document.getElementById('qr-inner'), {
+      text: payload, width: 220, height: 220,
+      colorDark: '#0b1628', colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } catch(e) {
+    box.innerHTML = '<div style="color:var(--accent);font-family:var(--mono);font-size:11px;padding:16px;word-break:break-all;">' + payload + '</div>';
+  }
+
+  document.getElementById('tok-val').textContent = token;
+  document.getElementById('qr-meta').style.display = 'block';
+  startQRTimer(expiry);
+  updateManual();
+  renderDashboard();
+  toast('QR generated for ' + subj + '!');
+}
+
+function startQRTimer(expiry) {
+  clearInterval(sessionTimerInt);
+  function tick() {
+    const left = Math.max(0, Math.floor((expiry - Date.now()) / 1000));
+    const m = Math.floor(left/60), s = left % 60;
+    const el = document.getElementById('qr-timer');
+    if (!el) { clearInterval(sessionTimerInt); return; }
+    el.innerHTML = left > 0
+      ? `<span class="timer-chip live"><span class="blink" style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block"></span>Expires in ${m}:${String(s).padStart(2,'0')}</span>`
+      : `<span class="timer-chip ended">Session expired</span>`;
+    if (left === 0) clearInterval(sessionTimerInt);
+  }
+  tick();
+  sessionTimerInt = setInterval(tick, 1000);
+}
+
+function dlQR() {
+  const canvas = document.querySelector('#qr-inner canvas');
+  if (!canvas) { toast('Generate a QR first!', 'err'); return; }
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'VH_QR_' + (activeSession?.subj || 'session') + '_' + today() + '.png';
+  a.click();
+  toast('QR Downloaded!');
+}
+
+function printQR() {
+  const canvas = document.querySelector('#qr-inner canvas');
+  if (!canvas) { toast('Generate a QR first!', 'err'); return; }
+  const img = canvas.toDataURL('image/png');
+  const win = window.open('','_blank');
+  win.document.write(`<html><body style="text-align:center;padding:40px;font-family:sans-serif;">
+    <h2>Vel High Tech Smart Attendance</h2>
+    <p>Subject: ${activeSession?.subj} &nbsp;|&nbsp; Date: ${activeSession?.date} &nbsp;|&nbsp; Class: ${activeSession?.cls}</p>
+    <img src="${img}" style="width:260px;margin:20px auto;display:block;"/>
+    <p style="font-size:12px;color:#666">Token: ${activeSession?.token}</p>
+    <p style="font-size:12px;color:#999">Valid until: ${new Date(activeSession?.expiry).toLocaleTimeString()}</p>
+    <script>window.print();<\/script></body></html>`);
+  win.document.close();
+}
+
+/* ═══════════════════════════════════════════
+   CAMERA SCANNER — using html5-qrcode properly
+═══════════════════════════════════════════ */
+function startScan() {
+  document.getElementById('btn-start').disabled = true;
+  document.getElementById('btn-stop').disabled  = false;
+
+  const config = {
+    fps: 12,
+    qrbox: { width: 240, height: 240 },
+    aspectRatio: 1.0,
+    formatsToSupport: [ Html5QrcodeSupportedFormats.QR_CODE ]
+  };
+
+  qrScanner = new Html5Qrcode('reader');
+  qrScanner.start(
+    { facingMode: 'environment' },
+    config,
+    (decodedText) => {
+      onScanSuccess(decodedText, 'reader');
+    },
+    (err) => { /* scan miss – ignore */ }
+  ).catch(err => {
+    /* Try front camera if environment fails */
+    qrScanner.start(
+      { facingMode: 'user' },
+      config,
+      (decodedText) => { onScanSuccess(decodedText, 'reader'); },
+      () => {}
+    ).catch(e2 => {
+      showFeedback('scan-fb', '❌ Camera error: ' + (e2.message||e2) + '. Try the Upload QR Image option.', 'err');
+      document.getElementById('btn-start').disabled = false;
+      document.getElementById('btn-stop').disabled  = true;
+    });
+  });
+}
+
+function stopScan() {
+  if (qrScanner) {
+    qrScanner.stop().catch(()=>{});
+    qrScanner = null;
+  }
+  document.getElementById('btn-start').disabled = false;
+  document.getElementById('btn-stop').disabled  = true;
+}
+
+function startFileScan() {
+  const el = document.getElementById('reader-file');
+  el.style.display = 'block';
+  if (qrFileScanner) { qrFileScanner = null; el.innerHTML=''; }
+  qrFileScanner = new Html5Qrcode('reader-file');
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const result = await qrFileScanner.scanFile(file, true);
+      onScanSuccess(result, 'file');
+    } catch(err) {
+      showFeedback('file-fb', '❌ No QR code found in image.', 'err');
+    }
+  };
+  inp.click();
+}
+
+function onScanSuccess(raw, source) {
+  if (source === 'reader') stopScan();
+  try {
+    const data = JSON.parse(raw);
+    processQR(data.token, source);
+  } catch {
+    const fb = source === 'reader' ? 'scan-fb' : 'file-fb';
+    showFeedback(fb, '❌ Invalid QR code.', 'err');
+  }
+}
+
+function processQR(token, source='camera') {
+  const fb = source === 'file' ? 'file-fb' : 'scan-fb';
+  const sess = DB.sessions.find(s => s.token === token);
+  if (!sess) { showFeedback(fb, '❌ Unknown session token.', 'err'); return; }
+  if (Date.now() > sess.expiry) { showFeedback(fb, '⚠️ QR expired. Ask faculty to regenerate.', 'warn'); return; }
+
+  /* For demo: mark first unmarked student */
+  const already = DB.attendance.filter(r => r.token === token).map(r => r.studentId);
+  const next    = DB.students.find(s => !already.includes(s.id));
+  if (!next) { showFeedback(fb, '⚠️ All students already marked for this session!', 'warn'); return; }
+
+  doMarkAttendance(next, sess, fb);
+}
+
+function doMarkAttendance(student, sess, fb='scan-fb') {
+  const now = new Date();
+  const rec = {
+    id: 'ATT' + Date.now(),
+    studentId: student.id,
+    studentName: student.name,
+    rollNo: student.roll,
+    subject: sess.subj,
+    faculty: sess.fac,
+    date: sess.date,
+    time: now.toLocaleTimeString(),
+    token: sess.token,
+    status: 'Present'
+  };
+  DB.attendance.unshift(rec);
+  save();
+  showFeedback(fb, '✅ Attendance marked: ' + student.name + ' (' + student.roll + ')', 'ok');
+  renderDashboard();
+  toast('Marked present: ' + student.name);
+}
+
+function showFeedback(id, msg, type) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'scan-feedback sf-' + (type === 'ok' ? 'ok' : type === 'warn' ? 'warn' : 'err');
+  el.style.display = 'block';
+}
+
+/* ═══════════════════════════════════════════
+   MANUAL MARK
+═══════════════════════════════════════════ */
+function updateManual() {
+  const mst = document.getElementById('man-st');
+  const mse = document.getElementById('man-sess');
+  if (!mst || !mse) return;
+  mst.innerHTML = DB.students.map(s => `<option value="${s.id}">${s.name} (${s.roll})</option>`).join('');
+  const active = DB.sessions.filter(s => Date.now() < s.expiry);
+  mse.innerHTML = active.length
+    ? active.map(s => `<option value="${s.token}">${s.subj} – ${s.cls}</option>`).join('')
+    : '<option value="">-- No active sessions --</option>';
+}
+
+function manualMark() {
+  const sid   = document.getElementById('man-st').value;
+  const token = document.getElementById('man-sess').value;
+  const fb    = document.getElementById('man-fb');
+  if (!token) { fb.innerHTML='<div class="scan-feedback sf-err" style="display:block">No active session. Generate a QR first.</div>'; return; }
+  const student = DB.students.find(s => s.id === sid);
+  const sess    = DB.sessions.find(s => s.token === token);
+  if (!student || !sess) return;
+  const dup = DB.attendance.find(r => r.studentId === sid && r.token === token);
+  if (dup) { fb.innerHTML='<div class="scan-feedback sf-warn" style="display:block">⚠️ Already marked present!</div>'; return; }
+  doMarkAttendance(student, sess, null);
+  fb.innerHTML = '<div class="scan-feedback sf-ok" style="display:block">✅ Marked: ' + student.name + '</div>';
+}
+
+/* ═══════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════ */
+function renderDashboard() {
+  const todayRec = DB.attendance.filter(r => r.date === today());
+  const presentIds = [...new Set(todayRec.map(r => r.studentId))];
+  const total = DB.students.length;
+  const pres  = presentIds.length;
+  const abs   = Math.max(0, total - pres);
+  const pct   = total ? Math.round(pres / total * 100) : 0;
+
+  document.getElementById('s-total').textContent   = total;
+  document.getElementById('s-present').textContent = pres;
+  document.getElementById('s-absent').textContent  = abs;
+  document.getElementById('s-pct').textContent     = pct + '%';
+
+  /* Subject chart */
+  const subjMap = {};
+  DB.attendance.forEach(r => {
+    if (!subjMap[r.subject]) subjMap[r.subject] = new Set();
+    subjMap[r.subject].add(r.studentId);
+  });
+  const chartEl = document.getElementById('subj-chart');
+  if (!Object.keys(subjMap).length) { chartEl.innerHTML='<div class="empty">No session data yet.</div>'; }
+  else {
+    chartEl.innerHTML = Object.entries(subjMap).map(([subj, ids], i) => {
+      const p = total ? Math.round(ids.size / total * 100) : 0;
+      return `<div class="ch-row">
+        <div class="ch-lbl" title="${subj}">${subj.slice(0,10)}</div>
+        <div class="ch-out"><div class="ch-in" style="width:${p}%;background:${COLORS[i%COLORS.length]}"></div></div>
+        <div class="ch-val">${p}%</div>
+      </div>`;
+    }).join('');
+  }
+
+  /* Sessions list */
+  const sessEl = document.getElementById('sess-list');
+  if (!DB.sessions.length) { sessEl.innerHTML='<div class="empty">No sessions yet.</div>'; }
+  else {
+    sessEl.innerHTML = [...DB.sessions].reverse().slice(0,6).map(s => {
+      const alive = Date.now() < s.expiry;
+      return `<div class="sess-item">
+        <div style="display:flex;align-items:center;min-width:0">
+          <div class="sess-dot" style="background:${alive ? 'var(--accent)':'var(--text3)'}"></div>
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.subj}</div>
+            <div style="font-size:11.5px;color:var(--text3)">${s.cls} · ${s.fac} · ${s.date}</div>
+          </div>
+        </div>
+        <span class="bdg ${alive ? 'bdg-green':'bdg-blue'}" style="${!alive ? 'opacity:0.5' : ''}">${alive ? 'Active':'Ended'}</span>
+      </div>`;
+    }).join('');
+  }
+
+  /* Recent table */
+  const tbody = document.getElementById('dash-tbody');
+  if (!DB.attendance.length) {
+    tbody.innerHTML='<tr><td colspan="5"><div class="empty">No attendance records yet.</div></td></tr>';
+  } else {
+    tbody.innerHTML = DB.attendance.slice(0,12).map(r => `
+      <tr>
+        <td><span class="av" style="background:${avColor(r.studentName)}">${initials(r.studentName)}</span>${r.studentName}</td>
+        <td style="font-family:var(--mono);font-size:12px">${r.rollNo}</td>
+        <td>${r.subject}</td>
+        <td style="color:var(--text2)">${r.time}</td>
+        <td><span class="bdg bdg-green">${r.status}</span></td>
+      </tr>`).join('');
+  }
+}
+
+/* ═══════════════════════════════════════════
+   RECORDS
+═══════════════════════════════════════════ */
+function populateRecordFilter() {
+  const sel = document.getElementById('flt-subj');
+  const cur = sel.value;
+  const subjs = [...new Set(DB.attendance.map(r => r.subject))];
+  sel.innerHTML = '<option value="all">All Subjects</option>' + subjs.map(s => `<option value="${s}">${s}</option>`).join('');
+  if (subjs.includes(cur)) sel.value = cur;
+}
+
+function renderRecords() {
+  populateRecordFilter();
+  const fs = document.getElementById('flt-subj').value;
+  const fd = document.getElementById('flt-date').value;
+  let rows = DB.attendance;
+  if (fs && fs !== 'all') rows = rows.filter(r => r.subject === fs);
+  if (fd) rows = rows.filter(r => r.date === fd);
+  document.getElementById('rec-count').textContent = rows.length + ' record' + (rows.length!==1?'s':'') + ' found';
+  const tbody = document.getElementById('rec-tbody');
+  if (!rows.length) { tbody.innerHTML='<tr><td colspan="7"><div class="empty">No records match filter.</div></td></tr>'; return; }
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><span class="av" style="background:${avColor(r.studentName)}">${initials(r.studentName)}</span>${r.studentName}</td>
+      <td style="font-family:var(--mono);font-size:12px">${r.rollNo}</td>
+      <td>${r.subject}</td>
+      <td>${r.faculty}</td>
+      <td>${r.date}</td>
+      <td style="color:var(--text2)">${r.time}</td>
+      <td><span class="bdg bdg-green">${r.status}</span></td>
+    </tr>`).join('');
+}
+
+function clearRecords() {
+  if (!confirm('Delete ALL attendance records? This cannot be undone.')) return;
+  DB.attendance = []; save(); renderRecords(); renderDashboard();
+  toast('All records cleared.', 'err');
+}
+
+function exportCSV() {
+  if (!DB.attendance.length) { toast('No records to export!', 'err'); return; }
+  const hdr = 'Student Name,Roll No,Subject,Faculty,Date,Time,Status\n';
+  const rows = DB.attendance.map(r =>
+    `"${r.studentName}","${r.rollNo}","${r.subject}","${r.faculty}","${r.date}","${r.time}","${r.status}"`
+  ).join('\n');
+  const blob = new Blob([hdr+rows], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'VH_Attendance_' + today() + '.csv'; a.click();
+  toast('CSV exported!');
+}
+
+/* ═══════════════════════════════════════════
+   STUDENTS
+═══════════════════════════════════════════ */
+function addStudent() {
+  const nm   = document.getElementById('st-nm').value.trim();
+  const roll = document.getElementById('st-roll').value.trim();
+  const email= document.getElementById('st-email').value.trim();
+  const dept = document.getElementById('st-dept').value;
+  const yr   = document.getElementById('st-yr').value;
+  if (!nm || !roll) { toast('Name and Roll No are required.', 'err'); return; }
+  if (DB.students.find(s => s.roll === roll)) { toast('Roll number already exists!', 'err'); return; }
+  DB.students.push({ id:'S'+Date.now(), name:nm, roll, email, dept, yr });
+  save(); renderStudents(); updateManual();
+  toast('Student added: ' + nm);
+  ['st-nm','st-roll','st-email'].forEach(id => document.getElementById(id).value='');
+}
+
+function removeStudent(id) {
+  if (!confirm('Remove this student?')) return;
+  DB.students = DB.students.filter(s => s.id !== id);
+  save(); renderStudents(); updateManual();
+  toast('Student removed.');
+}
+
+function renderStudents() {
+  const q = (document.getElementById('st-search')?.value || '').toLowerCase();
+  const list = q
+    ? DB.students.filter(s => s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q))
+    : DB.students;
+  document.getElementById('st-cnt').textContent = DB.students.length;
+  const el = document.getElementById('st-list');
+  if (!list.length) { el.innerHTML='<div class="empty">No students found.</div>'; return; }
+  el.innerHTML = list.map(s => `
+    <div class="st-card">
+      <div class="av" style="background:${avColor(s.name)};flex-shrink:0">${initials(s.name)}</div>
+      <div class="st-info">
+        <div class="st-name">${s.name}</div>
+        <div class="st-meta">${s.roll} · ${s.yr}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 8px;flex-shrink:0" onclick="removeStudent('${s.id}')">✕</button>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+document.getElementById('g-date').value = today();
+</script>
+</body>
+</html>
